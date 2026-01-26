@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 jobs:
   secure-rdp:
-    runs-on: windows-2019
+    runs-on: windows-latest
     timeout-minutes: 3600
     steps:
       - name: Configure Core RDP Settings
@@ -67,23 +67,16 @@ jobs:
               Write-Error "TCP connection to RDP port 3389 failed"
               exit 1
           }
-          Write-Host "✅ TCP connectivity successful!"
+          Write-Host "TCP connectivity successful!"
 
       - name: Maintain Connection
         run: |
-          $user = "TOOLBOXLAP"
-          $pass = "admin@123"
-          $ip = $env:TAILSCALE_IP
-
-          Write-Host ""
-          Write-Host "🌟🌟🌟 RDP ACCESS DETAILS 🌟🌟🌟" -ForegroundColor Cyan
-          Write-Host "🖥️  IP Address : $ip" -ForegroundColor Green
-          Write-Host "👤  Username   : $user" -ForegroundColor Yellow
-          Write-Host "🔑  Password   : $pass" -ForegroundColor Magenta
-          Write-Host "=================================" -ForegroundColor Cyan
-          Write-Host ""
-
+          Write-Host "`n=== RDP ACCESS ==="
+          Write-Host "Address: $env:TAILSCALE_IP"
+          Write-Host "Username: TOOLBOXLAP"
+          Write-Host "Password: admin@123"
+          Write-Host "==================`n"
           while ($true) {
-              Write-Host "⏳ [$(Get-Date)] RDP Active - Use Ctrl+C in workflow to terminate" -ForegroundColor White
+              Write-Host "[$(Get-Date)] RDP Active - Use Ctrl+C in workflow to terminate"
               Start-Sleep -Seconds 300
           }
